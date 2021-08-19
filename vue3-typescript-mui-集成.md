@@ -1,5 +1,6 @@
-vue3+typescript+mui 集成
-一、创建vue3 项目
+## vue3+typescript+mui 集成
+### 一、创建vue3 项目
+```java
 1.vue create 项目名字
 
 //添加ts的支持
@@ -7,11 +8,13 @@
 
   ts项目选项：最后一个是N ，前面都是Y
 
-二、集成mui
-1.把mui的js css 拷贝到assets目录，js拷贝要在 “vue add typescript ”之后，不然js会被转化为ts代码，编译的时候会报错
+```
+### 二、集成mui
+1.把mui的js css 拷贝到assets目录，js拷贝要在 “vue add typescript
+”之后，不然js会被转化为ts代码，编译的时候会报错
 
 2.在 main.ts引入的js css 代码
-
+```xml
 import { createApp } from 'vue'
 import App from './App.vue'
 
@@ -33,15 +36,20 @@ app.config.globalProperties.mui=mui
 app .mount('#app')
 
 
-在 tsconfig.json 配置不编译js文件
+```
+3. 在 tsconfig.json 配置不编译js文件
+
+
+```
   "exclude": [
     "node_modules",
     "src/assets/**/*" //不编译assets文件夹内容
   ]
-tsconfig.json配置选项详细说明：https://blog.csdn.net/qq_36288559/article/details/113702479?utm_medium=distribute.pc_relevant.none-task-blog-2~default~BlogCommendFromMachineLearnPai2~default-5.control&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2~default~BlogCommendFromMachineLearnPai2~default-5.control
-三、配置一些忽略设置
+```
+### tsconfig.json配置选项详细说明：https://blog.csdn.net/qq_36288559/article/details/113702479?utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7EBlogCommendFromMachineLearnPai2%7Edefault-5.control&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7EBlogCommendFromMachineLearnPai2%7Edefault-5.control
+## 三、配置一些忽略设置
 1.在根目录创建 .eslintrc.js
-
+```
 module.exports = {
   
     "extends": "plugin:vue/essential",
@@ -65,10 +73,12 @@ module.exports = {
     }
 };
 
-项目里配置eslint less 选项详情：https://blog.csdn.net/zebrato/article/details/107804307
-四、配置编译打包引用路径为相对路径
-1.在根目录创建vue.config.js 并配置
+```
+### 项目里配置eslint less 选项详情：https://blog.csdn.net/zebrato/article/details/107804307
 
+## 四、配置编译打包引用路径为相对路径
+ 1.在根目录创建vue.config.js 并配置
+```
 // import path from 'path';
 
 module.exports= {
@@ -86,3 +96,4 @@ module.exports= {
     }
 };
 
+```
